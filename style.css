@@ -1,0 +1,387 @@
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial,sans-serif;
+}
+
+body{
+    min-height:100vh;
+
+    background:
+    linear-gradient(
+        rgba(0,0,0,.35),
+        rgba(0,0,0,.35)
+    ),
+    url("background.jpg");
+
+    background-size:cover;
+    background-position:center;
+    background-attachment:fixed;
+
+    color:white;
+
+    display:flex;
+    justify-content:center;
+
+    padding:40px 20px;
+}
+
+.container{
+    width:100%;
+    max-width:700px;
+}
+
+.card{
+    position:relative;
+
+    background:
+    rgba(28,48,82,.72);
+
+    backdrop-filter:blur(12px);
+
+    border:
+    1px solid rgba(255,255,255,.12);
+
+    border-radius:35px;
+
+    padding:35px;
+
+    overflow:hidden;
+}
+
+.profileHeader{
+    display:flex;
+    align-items:center;
+    gap:20px;
+
+    margin-bottom:35px;
+}
+
+.avatarWrapper{
+    position:relative;
+}
+
+.profileAvatar{
+    width:90px;
+    height:90px;
+
+    border-radius:50%;
+
+    object-fit:cover;
+}
+
+.imageProtect{
+    position:absolute;
+    inset:0;
+}
+
+.profileInfo h2{
+    font-size:42px;
+    font-weight:700;
+}
+
+.profileInfo p{
+    font-size:22px;
+    opacity:.75;
+}
+
+#requestForm{
+    display:flex;
+    flex-direction:column;
+    gap:22px;
+}
+
+#requestForm input,
+#requestForm textarea{
+    width:100%;
+
+    background:
+    rgba(255,255,255,.08);
+
+    border:none;
+
+    border-radius:25px;
+
+    padding:22px 26px;
+
+    color:white;
+
+    font-size:26px;
+
+    outline:none;
+}
+
+#requestForm input::placeholder,
+#requestForm textarea::placeholder{
+    color:
+    rgba(255,255,255,.55);
+}
+
+#requestForm textarea{
+    resize:none;
+    height:190px;
+}
+
+#sendButton{
+    border:none;
+
+    border-radius:28px;
+
+    padding:24px;
+
+    font-size:30px;
+
+    color:white;
+
+    cursor:pointer;
+
+    background:
+    linear-gradient(
+        90deg,
+        #5d86ff,
+        #8260ff
+    );
+
+    transition:.25s;
+}
+
+#sendButton:active{
+    transform:scale(.98);
+}
+
+.socialContainer{
+    margin-top:35px;
+
+    display:flex;
+    flex-direction:column;
+
+    gap:22px;
+}
+
+.socialCard{
+    text-decoration:none;
+
+    color:white;
+
+    display:flex;
+    align-items:center;
+
+    gap:22px;
+
+    padding:24px;
+
+    background:
+    rgba(28,48,82,.72);
+
+    backdrop-filter:blur(10px);
+
+    border:
+    1px solid rgba(255,255,255,.12);
+
+    border-radius:30px;
+}
+
+.socialIcon{
+    width:80px;
+    height:80px;
+
+    object-fit:cover;
+
+    border-radius:50%;
+}
+
+.socialCard h3{
+    font-size:28px;
+}
+
+.socialCard p{
+    opacity:.75;
+    font-size:20px;
+}
+
+.copyright{
+    text-align:center;
+
+    margin-top:35px;
+
+    opacity:.65;
+
+    font-size:18px;
+}
+
+/* SUCCESS POPUP */
+
+#successPopup{
+    position:fixed;
+
+    top:-150px;
+    left:50%;
+
+    transform:
+    translateX(-50%);
+
+    width:620px;
+    max-width:92%;
+
+    background:
+    rgba(255,255,255,.95);
+
+    color:black;
+
+    border-radius:35px;
+
+    padding:22px;
+
+    display:flex;
+    align-items:center;
+
+    gap:22px;
+
+    z-index:99999;
+
+    transition:.45s;
+}
+
+#successPopup.show{
+    top:20px;
+}
+
+.popupAvatarSmall{
+    width:70px;
+    height:70px;
+
+    border-radius:50%;
+
+    object-fit:cover;
+}
+
+.popupName{
+    font-size:24px;
+    font-weight:700;
+}
+
+.popupText{
+    font-size:18px;
+    opacity:.7;
+}
+
+/* MUSIC POPUP */
+
+.musicPopup{
+    position:fixed;
+
+    top:-160px;
+    left:50%;
+
+    transform:
+    translateX(-50%);
+
+    width:520px;
+    max-width:90%;
+
+    background:
+    rgba(255,255,255,.95);
+
+    color:black;
+
+    border-radius:30px;
+
+    padding:18px;
+
+    display:flex;
+    align-items:center;
+
+    gap:18px;
+
+    z-index:99998;
+
+    transition:.45s;
+}
+
+.musicPopup.show{
+    top:20px;
+}
+
+.musicCover{
+    width:70px;
+    height:70px;
+
+    border-radius:20px;
+
+    object-fit:cover;
+}
+
+.musicInfo{
+    display:flex;
+    flex-direction:column;
+}
+
+.musicTitle{
+    font-size:22px;
+    font-weight:700;
+}
+
+.musicArtist{
+    font-size:16px;
+    opacity:.65;
+}
+
+/* MUSIC BUTTON */
+
+#musicButton{
+    position:fixed;
+
+    right:25px;
+    top:25px;
+
+    width:80px;
+    height:80px;
+
+    border:none;
+
+    border-radius:50%;
+
+    font-size:34px;
+
+    cursor:pointer;
+
+    z-index:99999;
+}
+
+.musicOff{
+    background:#b40000;
+    color:white;
+}
+
+.musicOn{
+    background:#009a34;
+    color:white;
+}
+
+/* MOBILE */
+
+@media(max-width:768px){
+
+    .profileInfo h2{
+        font-size:30px;
+    }
+
+    .profileInfo p{
+        font-size:18px;
+    }
+
+    #requestForm input,
+    #requestForm textarea{
+        font-size:20px;
+    }
+
+    #sendButton{
+        font-size:24px;
+    }
+
+    .socialCard h3{
+        font-size:22px;
+    }
+
+}
